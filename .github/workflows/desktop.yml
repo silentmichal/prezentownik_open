@@ -18,13 +18,13 @@ jobs:
         include:
           - platform: windows
             os: windows-latest
-            command: npx electron-builder --win nsis --x64
+            command: npx electron-builder --win nsis --x64 --publish never
           - platform: macos
             os: macos-latest
-            command: npx electron-builder --mac dmg --universal
+            command: npx electron-builder --mac dmg --universal --publish never
           - platform: linux
             os: ubuntu-latest
-            command: npx electron-builder --linux AppImage --x64
+            command: npx electron-builder --linux AppImage --x64 --publish never
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
