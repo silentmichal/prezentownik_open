@@ -29,8 +29,6 @@ import {
   EMPTY_DATA,
   createInitialData,
   createSeason,
-  hasMeaningfulLocalData,
-  hasOfferedMigration,
   loadData,
   markMigrationOffered,
   saveData,
@@ -143,6 +141,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [data.settings.profiles, profile]);
 
   const logout = useCallback(async () => {}, []);
+
+  const applyMigration = useCallback(() => {
+    if (!migrationOffer) return;
+    markMigrationOffered();
+    skipNextSaveRef.current = false;
+    setData(migrationOffer);
+    setMigrationOffer(null);
+  }, [migrationOffer]);
+
+  const dismissMigration = useCallback(() => {
+    markMigrationOffered();
+    setMigrationOffer(null);
+  }, []);
 
   const addPerson = useCallback((input: Omit<Person, "id" | "createdAt">) => {
     const person: Person = { ...input, id: generateId(), createdAt: new Date().toISOString() };
