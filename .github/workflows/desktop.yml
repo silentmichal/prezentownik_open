@@ -1,0 +1,63 @@
+name: Desktop installers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build for ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+            command: npx electron-builder --win nsis --x64
+          - platform: macos
+            os: macos-latest
+            command: npx electron-builder --mac dmg --universal
+          - platform: linux
+            os: ubuntu-latest
+            command: npx electron-builder --linux AppImage --x64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Build installer
+        run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish downloadable installers
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          path: release-assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: Prezentownik desktop v0.1.0
+          body: |
+            Instalatory aplikacji Prezentownik dla Windows, macOS i Linux.
+            Dane pozostają lokalnie na komputerze.
+          files: release-assets/*
+          overwrite_files: true
+          make_latest: true
