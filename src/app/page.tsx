@@ -108,7 +108,14 @@ export default function DashboardPage() {
               {t("dashboard.heroSubtitle")}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/offline.html`}
+              download="Prezentownik-offline.html"
+              className="inline-flex items-center justify-center rounded-xl border border-pine-700 px-4 py-2 text-sm font-semibold text-pine-700 hover:bg-pine-50"
+            >
+              {lang === "pl" ? "Pobierz wersję offline" : lang === "no" ? "Last ned offlineversjon" : "Download offline version"}
+            </a>
             <Link href="/osoby">
               <Button>{t("dashboard.addPerson")}</Button>
             </Link>
