@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { Avatar, Badge, Button, Card, ConfirmDialog, EmptyState, IconButton, Modal, PageLoader } from "@/components/ui";
 import { PersonForm, type PersonFormValues } from "@/components/PersonForm";
@@ -15,8 +15,8 @@ import type { TranslationKey } from "@/lib/i18n/translations/pl";
 import { useToast } from "@/lib/toast";
 import type { GiftIdea, GiftStatus } from "@/types";
 
-export default function PersonDetailPage() {
-  const { id } = useParams<{ id: string }>();
+export function PersonDetail() {
+  const id = useSearchParams().get("id") ?? "";
   const router = useRouter();
   const { data, activeSeason, updatePerson, deletePerson, addGift, updateGift, deleteGift, hydrated, profile } = useStore();
   const { t, lang } = useTranslation();

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { Badge, Button, Card, ConfirmDialog, IconButton, Input, Label, PageLoader, Select } from "@/components/ui";
+import { useInstallPrompt } from "@/lib/install";
 import { exportDataToFile, parseImportedJson, ImportError, type ImportErrorCode } from "@/lib/storage";
 import { daysUntil, formatDate, formatMonthDay, nextOccurrence } from "@/lib/dates";
 import { occasionTitle } from "@/lib/occasions";
@@ -38,6 +39,7 @@ export default function SettingsPage() {
     switchProfile,
   } = useStore();
   const { t, lang, locale } = useTranslation();
+  const { canInstall, installed, install } = useInstallPrompt();
   const { showToast } = useToast();
   const [currencyA, currencyB] = data.settings.currencies;
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -323,6 +325,24 @@ export default function SettingsPage() {
             {t("settings.switchProfile")}
           </Button>
         </div>
+      </Card>
+
+      <Card className="p-5">
+        <h2 className="mb-1 font-display text-base font-semibold text-sand-800">{t("install.title")}</h2>
+        {installed ? (
+          <p className="text-xs text-sand-500">{t("install.installed")}</p>
+        ) : (
+          <>
+            <p className="mb-3 text-xs text-sand-500">{t("install.description")}</p>
+            {canInstall ? (
+              <Button size="sm" onClick={install}>
+                {t("install.button")}
+              </Button>
+            ) : (
+              <p className="text-xs text-sand-500">{t("install.manual")}</p>
+            )}
+          </>
+        )}
       </Card>
 
       <Card className="p-5">

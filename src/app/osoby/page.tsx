@@ -56,7 +56,7 @@ export default function PeoplePage() {
             const given = gifts.filter((g) => g.status === "given" || g.status === "wrapped").length;
             const pct = gifts.length > 0 ? Math.round((given / gifts.length) * 100) : 0;
             return (
-              <Link key={person.id} href={`/osoby/${person.id}`}>
+              <Link key={person.id} href={`/osoby/osoba?id=${encodeURIComponent(person.id)}`}>
                 <Card className="flex h-full flex-col gap-3 p-4 transition-colors hover:border-pine-200">
                   <div className="flex items-center gap-3">
                     <Avatar name={person.name} />

@@ -1,23 +1,28 @@
 # Prezentownik
 
-Lokalny planer prezentów, zakupów i budżetu. Gotowe instalatory są przygotowywane dla Windows i Linux. Wydanie macOS nie jest obecnie publikowane. Nie wymaga konta, serwera ani Vercel: lista jest zapisywana na komputerze.
+Planer prezentów, zakupów i budżetu działający w przeglądarce. Bez konta, bez serwera, bez logowania — dane zostają lokalnie na Twoim komputerze.
 
-## Pobierz aplikację
+## Otwórz aplikację
 
-Gotowe instalatory będą dostępne w sekcji [Releases](https://github.com/silentmichal/prezentownik_open/releases).
+**https://silentmichal.github.io/prezentownik_open/**
 
-- **Windows:** instalator `.exe`
-- **Linux:** `.AppImage`
+## Zainstaluj na komputerze
 
-Wybierz najnowsze wydanie, pobierz plik dla swojego systemu i uruchom go. Wydania nie są obecnie podpisywane certyfikatem dewelopera, dlatego system może pokazać ostrzeżenie przy pierwszym uruchomieniu.
+Prezentownik to aplikacja instalowalna (PWA). Po instalacji ma własne okno i ikonę, uruchamia się jak zwykły program i działa bez internetu.
+
+- **Chrome / Edge (Windows, macOS, Linux):** kliknij przycisk **Zainstaluj** w nagłówku aplikacji albo ikonę instalacji na pasku adresu.
+- **Safari na Macu:** Plik → Dodaj do Docka.
+- Instrukcja jest też w **Ustawieniach → Aplikacja na komputerze**.
+
+Aktualizacje pobierają się same przy następnym uruchomieniu z dostępem do internetu.
 
 ## Dane i prywatność
 
-- Dane aplikacji pozostają lokalnie na komputerze, w profilu użytkownika aplikacji.
-- Aplikacja nie ma hasła ani szyfrowania. Każda osoba z dostępem do komputera może zobaczyć dane; profile służą do porządkowania notatek.
-- Do korzystania nie potrzeba logowania ani połączenia z internetem.
-- Kursy walut mogą pobierać aktualne wartości z internetu.
-- W **Ustawieniach → Kopia zapasowa** można wyeksportować dane do pliku JSON albo przywrócić kopię. Przechowuj kopię poza komputerem — odinstalowanie lub awaria urządzenia może usunąć lokalny profil.
+- Dane są zapisywane w pamięci przeglądarki (localStorage) na tym komputerze. Nic nie jest wysyłane na serwer.
+- Każda przeglądarka i każdy komputer ma osobne dane. Aplikacja zainstalowana z Chrome korzysta z danych Chrome.
+- Brak hasła i szyfrowania. Profile służą do porządkowania notatek kilku osób, nie blokują dostępu.
+- Internet jest potrzebny tylko do pierwszego otwarcia i do aktualnych kursów walut.
+- **Rób kopie zapasowe:** Ustawienia → Kopia bezpieczeństwa → Eksportuj dane (JSON). Wyczyszczenie danych przeglądarki usuwa listę.
 
 ## Funkcje
 
@@ -25,35 +30,31 @@ Wybierz najnowsze wydanie, pobierz plik dla swojego systemu i uruchom go. Wydani
 - osoby, pomysły na prezenty i statusy realizacji
 - terminy zamówień i lista zadań
 - sezony świąteczne i historia prezentów
-- profile do rozdzielenia prywatnych notatek na wspólnym komputerze
+- okazje i przypomnienia (urodziny, Mikołajki, Dzień Matki…)
+- profile dla kilku osób na wspólnym komputerze
 - interfejs po polsku, angielsku i norwesku
 
-## Uruchomienie projektu ze źródeł
+## Uruchomienie ze źródeł
 
-Wymagany jest Node.js 22 lub nowszy.
-
-```bash
-npm install
-npm run desktop
-```
-
-Polecenie buduje aplikację i otwiera ją w oknie desktopowym. Samą wersję przeglądarkową developerską uruchomisz przez `npm run dev`.
-
-## Budowanie instalatora
+Wymagany Node.js 22 lub nowszy.
 
 ```bash
 npm install
-npm run build
-npx electron-builder --win nsis
-npx electron-builder --linux AppImage
+npm run dev        # wersja developerska: http://localhost:3000
+npm run build      # statyczny eksport do katalogu out/ (+ service worker)
+npm run preview    # podgląd zbudowanej wersji
 ```
 
-Instalatory Windows i Linux są budowane automatycznie przez GitHub Actions po zmianach w gałęzi `main` i publikowane w sekcji Releases.
+`out/` to zwykłe pliki HTML/CSS/JS — można je wrzucić na dowolny hosting statyczny. Przy hostingu w podkatalogu ustaw `NEXT_PUBLIC_BASE_PATH`, np. `NEXT_PUBLIC_BASE_PATH=/prezentownik_open npm run build`.
+
+## Publikacja
+
+Każdy push do `main` buduje aplikację i publikuje ją na GitHub Pages (`.github/workflows/pages.yml`). W ustawieniach repozytorium: **Settings → Pages → Source: GitHub Actions**.
 
 ## Import z wersji hostowanej
 
-W wersji hostowanej wyeksportuj JSON w Ustawieniach, a potem zaimportuj go w tej aplikacji. Obie wersje przechowują dane osobno.
+W wersji hostowanej wyeksportuj JSON w Ustawieniach, a potem zaimportuj go tutaj. Obie wersje przechowują dane osobno.
 
-## Informacja o licencji
+## Licencja
 
-Kod jest publicznie dostępny w tym repozytorium. Repozytorium nie zawiera obecnie licencji nadającej dodatkowe prawa do ponownego użycia lub dystrybucji kodu.
+Kod jest publicznie dostępny w tym repozytorium. Repozytorium nie zawiera licencji nadającej dodatkowe prawa do ponownego użycia lub dystrybucji kodu.
