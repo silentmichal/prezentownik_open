@@ -1,13 +1,12 @@
 # Prezentownik
 
-Lokalny planer prezentów, zakupów i budżetu. Aplikacja działa na Windows, macOS i Linux. Nie wymaga konta, serwera ani Vercel: lista jest zapisywana na komputerze.
+Lokalny planer prezentów, zakupów i budżetu. Gotowe instalatory są przygotowywane dla Windows i Linux. Wydanie macOS nie jest obecnie publikowane. Nie wymaga konta, serwera ani Vercel: lista jest zapisywana na komputerze.
 
 ## Pobierz aplikację
 
 Gotowe instalatory będą dostępne w sekcji [Releases](https://github.com/silentmichal/prezentownik_open/releases).
 
 - **Windows:** instalator `.exe`
-- **macOS:** obraz `.dmg` dla komputerów z procesorami Intel i Apple Silicon
 - **Linux:** `.AppImage`
 
 Wybierz najnowsze wydanie, pobierz plik dla swojego systemu i uruchom go. Wydania nie są obecnie podpisywane certyfikatem dewelopera, dlatego system może pokazać ostrzeżenie przy pierwszym uruchomieniu.
@@ -46,11 +45,10 @@ Polecenie buduje aplikację i otwiera ją w oknie desktopowym. Samą wersję prz
 npm install
 npm run build
 npx electron-builder --win nsis
-npx electron-builder --mac dmg --universal
 npx electron-builder --linux AppImage
 ```
 
-Instalatory są budowane automatycznie przez GitHub Actions po zmianach w gałęzi `main` i publikowane w sekcji Releases.
+Instalatory Windows i Linux są budowane automatycznie przez GitHub Actions po zmianach w gałęzi `main` i publikowane w sekcji Releases.
 
 ## Import z wersji hostowanej
 
