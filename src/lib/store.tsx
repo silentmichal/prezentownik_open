@@ -144,7 +144,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {}, []);
 
-  const addPerson =  const addPerson = useCallback((input: Omit<Person, "id" | "createdAt">) => {
+  const addPerson = useCallback((input: Omit<Person, "id" | "createdAt">) => {
     const person: Person = { ...input, id: generateId(), createdAt: new Date().toISOString() };
     setData((prev) => ({ ...prev, people: [...prev.people, person] }));
     return person;
