@@ -4,9 +4,8 @@
   "private": false,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "desktop": "npm run build && electron .",
+    "build": "next build && node scripts/generate-sw.mjs",
+    "preview": "npx --yes serve out",
     "lint": "eslint"
   },
   "dependencies": {
@@ -24,64 +23,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "electron": "45.6.1",
-    "electron-builder": "26.18.1"
+    "typescript": "^5"
   },
-  "description": "Lokalny planer prezentów świątecznych na Windows, macOS i Linux.",
-  "main": "main.cjs",
-  "build": {
-    "appId": "no.silentmichal.prezentownik",
-    "productName": "Prezentownik",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "main.cjs"
-    ],
-    "extraResources": [
-      {
-        "from": ".next/standalone",
-        "to": "app"
-      },
-      {
-        "from": ".next/static",
-        "to": "app/.next/static"
-      },
-      {
-        "from": "public",
-        "to": "app/public"
-      }
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
-    },
-    "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "universal"
-          ]
-        }
-      ]
-    },
-    "linux": {
-      "target": [
-        {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
-    }
-  }
+  "description": "Planer prezentów, zakupów i budżetu działający w przeglądarce. Dane zostają lokalnie."
 }

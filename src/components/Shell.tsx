@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
-import { GiftIcon, HomeIcon, ListIcon, SettingsIcon, SnowflakeIcon, UsersIcon } from "./icons";
+import { DownloadIcon, GiftIcon, HomeIcon, ListIcon, SettingsIcon, SnowflakeIcon, UsersIcon } from "./icons";
 import { useStore } from "@/lib/store";
 import { useTranslation } from "@/lib/i18n";
+import { useInstallPrompt } from "@/lib/install";
 import type { TranslationKey } from "@/lib/i18n/translations/pl";
 
 const NAV_ITEMS: { href: string; labelKey: TranslationKey; icon: typeof HomeIcon }[] = [
@@ -17,7 +18,9 @@ const NAV_ITEMS: { href: string; labelKey: TranslationKey; icon: typeof HomeIcon
 ];
 
 export function Shell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/$/, "") : rawPathname;
+  const { canInstall, install } = useInstallPrompt();
   const { activeSeason, hydrated, profile, profiles, data } = useStore();
   const { t } = useTranslation();
   const profileName = profile ? (hydrated ? data.settings.profiles : profiles).find((p) => p.id === profile)?.name : null;
@@ -49,6 +52,18 @@ export function Shell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
+          <div className="flex items-center gap-2">
+            {canInstall ? (
+              <button
+                type="button"
+                onClick={install}
+                className="inline-flex items-center gap-1.5 rounded-full bg-pine-700 px-3 py-1 text-xs font-semibold text-white hover:bg-pine-800"
+              >
+                <DownloadIcon className="h-3.5 w-3.5" />
+                {t("install.button")}
+              </button>
+            ) : null}
+          </div>
           <div className="hidden items-center gap-2 sm:flex">
             {hydrated && activeSeason ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-300 bg-gold-50 px-3 py-1 text-xs font-semibold text-gold-900">
