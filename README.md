@@ -24,9 +24,13 @@ Aktualizacje pobierają się same przy następnym uruchomieniu z dostępem do in
 - Internet jest potrzebny tylko do pierwszego otwarcia i do aktualnych kursów walut.
 - **Rób kopie zapasowe:** Ustawienia → Kopia bezpieczeństwa → Eksportuj dane (JSON). Wyczyszczenie danych przeglądarki usuwa listę.
 
-## Samodzielna strona HTML
+## Pobierz jeden plik offline
 
-Oprócz głównej aplikacji dostępna jest samodzielna wersja do otwarcia w przeglądarce i zapisania na dysku: [otwórz Prezentownik HTML](https://silentmichal.github.io/prezentownik_open/offline.html). Zawiera listę osób, prezentów, notatki, wydarzenia, zadania i kopię zapasową JSON. Dane pozostają lokalnie w przeglądarce.
+Na [stronie Prezentownika](https://silentmichal.github.io/prezentownik_open/) kliknij **Pobierz wersję offline**. Zapisz plik HTML na komputerze i otwórz go dwukrotnym kliknięciem w Chrome lub Edge. Po pobraniu aplikacja nie wymaga internetu ani instalacji.
+
+Możesz też pobrać go bezpośrednio z repozytorium: otwórz [plik offline.html](https://github.com/silentmichal/prezentownik_open/blob/main/public/offline.html) i kliknij przycisk **Download raw file** (ikona pobierania). Nie wybieraj „Save page as” na stronie podglądu GitHuba.
+
+Wersja jednoplikowa oferuje osoby, prezenty, wydarzenia, notatki, zadania, budżet i kopię JSON. Dane zapisują się w pamięci przeglądarki na danym urządzeniu, nie w pliku HTML. Regularnie pobieraj kopię w **Ustawienia → Kopia bezpieczeństwa**. Wersja jednoplikowa i główna aplikacja przechowują dane osobno; ich kopie JSON nie muszą być ze sobą zgodne.
 
 ## Funkcje
 
@@ -57,7 +61,7 @@ Każdy push do `main` buduje aplikację i publikuje ją na GitHub Pages (`.githu
 
 ## Import z wersji hostowanej
 
-W wersji hostowanej wyeksportuj JSON w Ustawieniach, a potem zaimportuj go tutaj. Obie wersje przechowują dane osobno.
+Dane głównej wersji i wersji jednoplikowej są przechowywane osobno. Format ich kopii JSON może się różnić; zachowaj kopię danych przed próbą importu.
 
 ## Licencja
 
