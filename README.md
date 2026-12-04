@@ -24,6 +24,10 @@ Aktualizacje pobierają się same przy następnym uruchomieniu z dostępem do in
 - Internet jest potrzebny tylko do pierwszego otwarcia i do aktualnych kursów walut.
 - **Rób kopie zapasowe:** Ustawienia → Kopia bezpieczeństwa → Eksportuj dane (JSON). Wyczyszczenie danych przeglądarki usuwa listę.
 
+## Samodzielna strona HTML
+
+Oprócz głównej aplikacji dostępna jest samodzielna wersja do otwarcia w przeglądarce i zapisania na dysku: [otwórz Prezentownik HTML](https://silentmichal.github.io/prezentownik_open/offline.html). Zawiera listę osób, prezentów, notatki, wydarzenia, zadania i kopię zapasową JSON. Dane pozostają lokalnie w przeglądarce.
+
 ## Funkcje
 
 - budżet i wydatki w wielu walutach
